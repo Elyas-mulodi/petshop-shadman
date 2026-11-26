@@ -19,6 +19,8 @@ const CheckoutPage = lazy(() => import("../pages/shop/CheckoutPage"));
 const CheckoutResultPage = lazy(
   () => import("../pages/shop/CheckoutResultPage"),
 );
+const AboutPage = lazy(() => import("../pages/shop/AboutPage"));
+
 const CategoriesPage = lazy(() => import("../pages/shop/CategoriesPage"));
 const DiscountsPage = lazy(() => import("../pages/shop/DiscountsPage"));
 const ProfilePage = lazy(() => import("../pages/shop/ProfilePage"));
@@ -59,6 +61,7 @@ const AdminUserDetailPage = lazy(
 const AdminInventoryPage = lazy(
   () => import("../pages/admin/AdminInventoryPage"),
 );
+const AdminAboutPage = lazy(() => import("../pages/admin/AdminAboutPage"));
 
 const AdminNotFoundPage = lazy(
   () => import("../pages/admin/AdminNotFoundPage"),
@@ -79,7 +82,7 @@ const AppRoutes = () => {
         <Route path="/checkout/result" element={<CheckoutResultPage />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/discounts" element={<DiscountsPage />} />
-
+<Route path="/about" element={<AboutPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/profile" element={<ProfilePage />} />
@@ -119,6 +122,7 @@ const AppRoutes = () => {
           <Route path="activity" element={<AdminActivityPage />} />
           <Route path="inventory" element={<AdminInventoryPage />} />
           <Route path="/admin/banners" element={<AdminBannersPage />} />
+          <Route path="pages/about" element={<AdminAboutPage />} />
           <Route path="/admin/banners/new" element={<AdminBannerFormPage />} />
           <Route path="/admin/banners/:id" element={<AdminBannerFormPage />} />
           <Route path="*" element={<AdminNotFoundPage />} />

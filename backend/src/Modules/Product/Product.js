@@ -23,6 +23,7 @@ import {
   getInventorySummary,
   getInventoryList,
   exportInventory,
+  getBestSellingProducts,
 } from "./ProductCn.js";
 import {
   createProductSchema,
@@ -43,6 +44,7 @@ const admin = [protect, authorize("admin")];
 router.get("/", validate(getProductsQuerySchema, "query"), getProducts);
 router.get("/new", getNewProducts);
 router.get("/discounted", getDiscountedProducts);
+router.get("/best-sellers", getBestSellingProducts); 
 router.get("/:slug", getProductBySlug);
 
 router.get("/admin/all", ...admin, validate(getAdminProductsQuerySchema, "query"), getAdminProducts);

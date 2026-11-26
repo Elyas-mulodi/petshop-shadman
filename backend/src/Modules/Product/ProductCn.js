@@ -287,6 +287,33 @@ export const getDiscountedProducts = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: products });
 });
 
+// ---------- پرفروش‌ترین محصولات (بر اساس تعداد فروش در سفارش‌های پرداخت‌شده) ----------
+const BEST_SELLERS_LIMIT = 8;
+const SOLD_STATUSES = ["paid", "processing", "shipped", "delivered"];
+
+export const getBestSellingProducts = asyncHandler(async (req, res) => {
+  const top = await Order.aggregate([
+    { $match: { status: { $in: SOLD_STATUSES } } },
+    { $unwind: "$items" },
+    { $group: { _id: "$items.product", sold: { $sum: "$items.quantity" } } },
+    { $sort: { sold: -1, _id: 1 } },
+    { $limit: BEST_SELLERS_LIMIT * 3 }, 
+  ]);
+
+  const products = await Product.find({
+    _id: { $in: top.map((t) => t._id) },
+    isActive: true,
+  }).populate("brand", "name logo");
+
+  const byId = new Map(products.map((p) => [String(p._id), p]));
+  const data = top
+    .map((t) => byId.get(String(t._id)))
+    .filter(Boolean)
+    .slice(0, BEST_SELLERS_LIMIT);
+
+  res.status(200).json({ success: true, data });
+});
+
 // ---------- یک محصول با slug (عمومی) ----------
 export const getProductBySlug = asyncHandler(async (req, res) => {
   const product = await Product.findOne({
@@ -991,3 +1018,4 @@ export const exportInventory = asyncHandler(async (req, res) => {
 
   res.end();
 });
+
