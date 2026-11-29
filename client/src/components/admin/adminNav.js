@@ -1,4 +1,5 @@
 import {
+  FileText,
   FolderTree,
   Gift,
   History,
@@ -40,11 +41,13 @@ export const ADMIN_NAV = [
     items: [{ to: "/admin/users", label: "کاربران", icon: Users, ready: true }],
   },
   {
-  title: "سیستم",
-  items: [
-    { to: "/admin/banners", label: "بنرها", icon: Images, ready: true },
-    { to: "/admin/settings", label: "تنظیمات", icon: Settings, ready: true },
-    { to: "/admin/activity", label: "لاگ فعالیت", icon: History, ready: true },
-  ],
-},
+    title: "سیستم",
+    items: [
+      { to: "/admin/banners", label: "بنرها", icon: Images, ready: true },
+      { to: "/admin/pages/about", label: "صفحه‌ی درباره‌ی ما", icon: FileText, ready: true },
+      { to: "/admin/pages/home-about", label: "درباره‌ی ما (صفحه‌ی اصلی)", icon: FileText, ready: true },
+      { to: "/admin/settings", label: "تنظیمات", icon: Settings, ready: true },
+      { to: "/admin/activity", label: "لاگ فعالیت", icon: History, ready: true },
+    ],
+  },
 ];

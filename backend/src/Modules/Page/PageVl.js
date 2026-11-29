@@ -9,5 +9,6 @@ const blockSchema = z.object({
 export const savePageSchema = z.object({
   enabled: z.boolean(),
   title: z.string().trim().max(120, "عنوان حداکثر ۱۲۰ کاراکتر"),
+  ctaText: z.string().trim().max(60, "متن دکمه حداکثر ۶۰ کاراکتر").optional(),
   blocks: z.array(blockSchema).max(40, "حداکثر ۴۰ بخش مجازه"),
 });

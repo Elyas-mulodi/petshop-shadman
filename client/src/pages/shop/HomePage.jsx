@@ -5,6 +5,7 @@ import { ArrowUpLeft, Crown, PawPrint, ShieldCheck, Sparkles, Truck } from "luci
 import Section from "../../components/home/Section";
 import BentoHero from "../../components/home/BentoHero";
 import PromoSection from "../../components/home/PromoSection";
+import HomeAboutTeaser from "../../components/home/HomeAboutTeaser";
 import ProductCard from "../../components/common/ProductCard";
 import Skeleton from "../../components/common/Skeleton";
 import ErrorState from "../../components/common/ErrorState";
@@ -445,6 +446,8 @@ const HomePage = () => {
         subtitle="پیشنهادهای محدود"
         viewAllTo="/discounts"
       />
+
+      <HomeAboutTeaser />
     </div>
   );
 };

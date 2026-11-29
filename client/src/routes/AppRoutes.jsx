@@ -62,6 +62,9 @@ const AdminInventoryPage = lazy(
   () => import("../pages/admin/AdminInventoryPage"),
 );
 const AdminAboutPage = lazy(() => import("../pages/admin/AdminAboutPage"));
+const AdminHomeAboutPage = lazy(
+  () => import("../pages/admin/AdminHomeAboutPage"),
+);
 
 const AdminNotFoundPage = lazy(
   () => import("../pages/admin/AdminNotFoundPage"),
@@ -82,7 +85,7 @@ const AppRoutes = () => {
         <Route path="/checkout/result" element={<CheckoutResultPage />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/discounts" element={<DiscountsPage />} />
-<Route path="/about" element={<AboutPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/profile" element={<ProfilePage />} />
@@ -125,6 +128,8 @@ const AppRoutes = () => {
           <Route path="pages/about" element={<AdminAboutPage />} />
           <Route path="/admin/banners/new" element={<AdminBannerFormPage />} />
           <Route path="/admin/banners/:id" element={<AdminBannerFormPage />} />
+          <Route path="pages/about" element={<AdminAboutPage />} />
+          <Route path="pages/home-about" element={<AdminHomeAboutPage />} />
           <Route path="*" element={<AdminNotFoundPage />} />
         </Route>
 

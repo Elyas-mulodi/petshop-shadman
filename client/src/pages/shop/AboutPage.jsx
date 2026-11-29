@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { ArrowLeft, Bird, Bone, Clock, Fish, Heart, MapPin, PawPrint, Phone } from "lucide-react";
 import { toPersianDigits } from "../../utils/authHelpers";
+import AboutCustomSection from "../../components/about/AboutCustomSection";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -286,6 +287,9 @@ const AboutPage = () => {
           ))}
         </ol>
       </section>
+
+      {/* ---------- بخش آزاد: هر چی کارفرما از پنل ادمین بنویسه ---------- */}
+      <AboutCustomSection />
 
       {/* ---------- تماس: شماره‌ی بزرگ ---------- */}
       <section className="relative overflow-hidden border-t border-line bg-card">

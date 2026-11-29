@@ -15,14 +15,15 @@ export const getPage = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     success: true,
-    data: page ?? { key: req.params.key, enabled: false, title: "", blocks: [] },
+    // بدون _id یعنی هنوز ذخیره نشده (فرانت‌اند در این حالت متن پیش‌فرض خودش رو نشون میده)
+    data: page ?? { key: req.params.key, enabled: false, title: "", ctaText: "", blocks: [] },
   });
 });
 
 // ---------- ادمین: ذخیره‌ی محتوا ----------
 export const savePage = asyncHandler(async (req, res) => {
   assertKey(req, res);
-  const { enabled, title, blocks } = req.body;
+  const { enabled, title, ctaText, blocks } = req.body;
 
   // بخش‌های خالی ذخیره نمی‌شن
   const cleanBlocks = blocks
@@ -31,7 +32,7 @@ export const savePage = asyncHandler(async (req, res) => {
 
   const page = await PageContent.findOneAndUpdate(
     { key: req.params.key },
-    { $set: { enabled, title, blocks: cleanBlocks } },
+    { $set: { enabled, title, blocks: cleanBlocks, ...(ctaText !== undefined && { ctaText }) } },
     { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true },
   );
 

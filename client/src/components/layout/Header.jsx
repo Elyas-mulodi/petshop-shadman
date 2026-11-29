@@ -15,7 +15,6 @@ import { navLinks } from "../../utils/navLinks";
 
 const ease = [0.22, 1, 0.36, 1];
 
-// ناحیه‌ی لمس حداقل ~۴۰ پیکسل برای آیکون‌های موبایل، بدون اینکه چیدمان جابه‌جا بشه
 const iconButton =
   "-m-2 flex items-center justify-center rounded-full p-2 text-paper transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50";
 
@@ -43,7 +42,6 @@ const Header = () => {
   const isActive = (to) =>
     location.pathname === to || location.pathname.startsWith(`${to}/`);
 
-  // تاخیر کوتاه موقع بستن، تا موس بتونه از لینک به پنل برسه بدون اینکه منو بسته بشه
   const openMega = () => {
     clearTimeout(closeTimer.current);
     setMegaOpen(true);
@@ -77,7 +75,7 @@ const Header = () => {
           scrolled ? "py-2" : "py-3 sm:py-4"
         }`}
       >
-        <Link to="/" className="shrink-0" aria-label="پت شاپ شادمان، صفحه اصلی">
+        <Link to="/" className="shrink-0" aria-label="فاکسی پت، صفحه اصلی">
           <Logo />
         </Link>
 
@@ -111,7 +109,6 @@ const Header = () => {
                 onMouseLeave={closeMega}
                 onFocus={openMega}
                 onBlur={(e) => {
-                  // با کیبورد: وقتی فوکوس کاملاً از این بخش بیرون رفت، منو بسته میشه
                   if (!e.currentTarget.contains(e.relatedTarget)) closeMega();
                 }}
                 onKeyDown={(e) => e.key === "Escape" && setMegaOpen(false)}
