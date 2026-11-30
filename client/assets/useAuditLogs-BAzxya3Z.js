@@ -1,0 +1,1 @@
+import{m as e}from"./query-COAvwWUW.js";import{t}from"./axiosInstance-BRPGnYFV.js";import{C as n}from"./index-BnoL96HT.js";var r=r=>n({queryKey:[`admin`,`audit`,`list`,r],queryFn:({signal:e})=>t.get(`/audit-logs`,{params:r,signal:e}).then(e=>e.data),placeholderData:e});export{r as t};

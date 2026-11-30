@@ -1,0 +1,1 @@
+import{d as e,i as t,s as n}from"./axiosInstance-BRPGnYFV.js";import{Bt as r,Vt as i,a,n as o}from"./index-BnoL96HT.js";var s=()=>{let s=r(),c=i(e=>e.cart.guestItems);return async({accessToken:r,user:i})=>{s(e({accessToken:r,user:i}));try{let e=c.length>0,r=e?await a(c):await o();s(n(r.data.data)),e&&s(t())}catch{}}};export{s as t};

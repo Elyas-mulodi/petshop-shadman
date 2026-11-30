@@ -1,0 +1,1 @@
+import{t as e}from"./axiosInstance-BRPGnYFV.js";var t=()=>e.get(`/loyalty-tiers/public`);export{t};
